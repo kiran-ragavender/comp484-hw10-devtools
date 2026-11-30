@@ -144,6 +144,10 @@ function clickedBulkTreatButton() {
   // .val() always returns a string ("2"), so convert it to a number before doing math.
   // Without Number(), weight + treats joined the text: 10 + "2" became "102" (HW10 debugging fix)
   var treats = Number($('#bulk-treat-count').val());
+  // Keep the count a whole number from 1 to 10 (the same limits as the input box).
+  // An empty box, a decimal, or a number outside the range is corrected, and the box shows the value used.
+  treats = Math.min(Math.max(Math.round(treats) || 1, 1), 10);
+  $('#bulk-treat-count').val(treats);
   pet_info['weight'] = pet_info['weight'] + treats;
   pet_info['happiness'] = pet_info['happiness'] + treats * 5;
   pet_info['hunger'] = pet_info['hunger'] - treats * 5;
